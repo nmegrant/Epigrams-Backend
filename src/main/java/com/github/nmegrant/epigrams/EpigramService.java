@@ -1,9 +1,7 @@
 package com.github.nmegrant.epigrams;
 
-import java.util.List;
-
 public interface EpigramService {
-    List<Epigram> epigrams();
+    Iterable<Epigram> epigrams();
 
     Epigram epigram();
 

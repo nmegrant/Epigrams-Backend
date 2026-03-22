@@ -1,10 +1,9 @@
 package com.github.nmegrant.epigrams;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api")
@@ -14,6 +13,7 @@ public class EpigramController {
     @Autowired
     private EpigramService epigramService;
 
+    // use for testing initial setup
     @GetMapping("/")
     public String home() {
         return "Welcome to the Epigram API!";
@@ -25,7 +25,7 @@ public class EpigramController {
     }
 
     @GetMapping("/epigrams")
-    public List<Epigram> epigrams() {
+    public Iterable<Epigram> epigrams() {
         return epigramService.epigrams();
     }
 
